@@ -30,3 +30,12 @@ The library itself only exposes 2 configuration parameters:
 
 **Note:** If you change this configuration parameter you must set it to the same value as all other instances of your component.
 * **&lt;logical-name&gt;.masterSlave.leaseTime** - Specify the lease time in seconds. This is the period in which the master-slave lib tries to own the lock implemented in the mongodb. If an instance a master and it fails to update the lease within this lease period another instance will take mastership. 'logical-name' correlates to the name you send to the registry when you register a new listener.
+
+## Instance Identification
+The library identifies a component id by reading from the following sources:
+
+'_RPM_SOFTWARE_NAME' Environment Variable
+'_ARTIFACT_NAME' Environment Variable
+'_RPM_SOFTWARE_NAME' System property
+
+**Note:** If all of the above are missing the application will not start. For development environments, please use the system property. In you Linux installations the '_RPM_SOFTWARE_NAME' Environment Variable will usually be set.
