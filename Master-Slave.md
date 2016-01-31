@@ -10,6 +10,16 @@ The library meets the following requirements:
 
 # Api
 The public API is composed of the following main actors:
-* MasterSlaveListener - Applications implement this interface to react on master and slave state changes. It is expected of the application to start background work or application communication listeners (http, tcp etc.) when onMaster is invoked and to do the revers (stop work) when onSlave is invoked.
-* MasterSlaveRegistry - Applications add or remove their listeners using the registry singleton. This registry exposes a logical name that enables applications to register multiple unit of master/slave work within the same component. This has both the benefit of having different life-cycles to different units of work as well as enables different units to run in different instances of the component.
-* MongoClient - In general you setup the mongo data in configuration (see below), but specifically if hosting application is talking to a secured mongo instance then the application _**must **_call MongoClient.INSTANCE.enableAuthentication _prior _to any other call (MasterSlaveRegistry.INSTANCE.addMasterSlaveListener included).
+* **MasterSlaveListener **- Applications implement this interface to react on master and slave state changes. It is expected of the application to start background work or application communication listeners (http, tcp etc.) when onMaster is invoked and to do the revers (stop work) when onSlave is invoked.
+* **MasterSlaveRegistry **- Applications add or remove their listeners using the registry singleton. This registry exposes a logical name that enables applications to register multiple unit of master/slave work within the same component. This has both the benefit of having different life-cycles to different units of work as well as enables different units to run in different instances of the component.
+* **MongoClient **- In general you setup the mongo data in configuration (see below), but specifically if hosting application is talking to a secured mongo instance then the application _**must **_call MongoClient.INSTANCE.enableAuthentication _prior _to any other call (MasterSlaveRegistry.INSTANCE.addMasterSlaveListener included).
+
+# Configuration
+## MongoDB servers configuration
+You specify an array of all the servers:
+```
+mongodb.1.host=mongo-1
+mongodb.1.port=27017
+mongodb.2.host=mongo-2
+mongodb.2.port=27017
+```
