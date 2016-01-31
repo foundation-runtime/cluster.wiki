@@ -1,6 +1,10 @@
 # Intro
-Master Slave is a library that enables applications to register thier interest of getting notification as of when they are master and when they are slave.
-The library meets the following requirements:
+In a cloud environment runtime components are usually expected to be active active and support as many instances as needed.
+However, there are cases where there is a need to support a Master/Slave (A.K.A active/passive) model in which for a known given set of functionalities only one instance should be active.
+
+This library aims to support this need in a cloud environment and multi Data Center environments.
+
+The library was written with the following requirements in mind:
 
 -   **Support callbacks** - The library and solution should enable callback to registered listeners and notify upon change of master or slave states (i.e. goMaster() and goSlave() methods). The callbacks will enable the host application to react based on their internal requirements to start and stop internal scheduling etc.    
 -   **Don't use heartbeats** - The library and solution should NOT use an internal heartbeat mechanism that involves direct communication between the application nodes. This is mainly to avoid split brain problems.
