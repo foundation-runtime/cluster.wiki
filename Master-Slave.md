@@ -42,3 +42,7 @@ The library identifies a component id by reading from the following sources:
 
 
 **Note:** If all of the above are missing the application will not start. For development environments, please use the system property. In you Linux installations the '_RPM_SOFTWARE_NAME' Environment Variable will usually be set.
+
+
+The Full Instance Id is constructed from the following:
+&lt;fully-qualified-domain-name&gt;-&lt;component-id&gt;-&lt;compoennt-version&gt;-&lt;install-directory&gt;
