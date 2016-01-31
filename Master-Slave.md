@@ -1,3 +1,4 @@
+# Intro
 Master Slave is a library that enables applications to register thier interest of getting notification as of when they are master and when they are slave.
 The library meets the following requirements:
 
@@ -6,3 +7,9 @@ The library meets the following requirements:
 -   **Identical Installation** - The library and solution should support a mode of installation where all instances on all nodes are installed and configured the same way. I.e. the solution shouldn't rely on a "preferred master" parameter or similar.
 -   **Multi DC support** - The library and solution should support multiple DCs where only one DC is assumed active and all instances in the other DCs will never become masters (until their host DC becomes Active).
 -   **Support Active/Inactive Mode** - The library and solution should support 2 or more clusters where 1 cluster is active and the other is inactive until the second cluster transitions to active state. This use case materializes itself in an upgrade scenario where we have version 1.x running with let's say 3 nodes and one is master. We then install 3 new instances with version 2.x and we don't want any of them to become master until this version is considered to be "active". These 2 clusters are assumed to be in the same DC.
+
+# Api
+The public API is composed of the following main actors:
+* MasterSlaveListener - Applications implement this interface to react on master and slave state changes. It is expected of the application to start background work or application communication listeners (http, tcp etc.) when onMaster is invoked and to do the revers (stop work) when onSlave is invoked.
+* MasterSlaveRegistry - Applications add or remove their listeners using the registry singleton. This registry exposes a logical name that enables applications to register multiple unit of master/slave work within the same component. This has both the benefit of having different life-cycles to different units of work as well as enables different units to run in different instances of the component.
+* MongoClient - In general you setup the mongo data in configuration (see below), but specifically if hosting application is talking to a secured mongo instance then the application _**must **_call MongoClient.INSTANCE.enableAuthentication _prior _to any other call (MasterSlaveRegistry.INSTANCE.addMasterSlaveListener included).
