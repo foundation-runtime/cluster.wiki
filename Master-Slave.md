@@ -35,7 +35,10 @@ The library itself only exposes 2 configuration parameters:
 The library identifies a component id by reading from the following sources:
 
 '_RPM_SOFTWARE_NAME' Environment Variable
+
 '_ARTIFACT_NAME' Environment Variable
+
 '_RPM_SOFTWARE_NAME' System property
+
 
 **Note:** If all of the above are missing the application will not start. For development environments, please use the system property. In you Linux installations the '_RPM_SOFTWARE_NAME' Environment Variable will usually be set.
