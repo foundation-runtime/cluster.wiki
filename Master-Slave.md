@@ -58,6 +58,7 @@ MongoClient.INSTANCE.enableAuthentication(dbUser, dbPassword);
 ```
 
 ## Register Listener
+``` {.java}
 MasterSlaveRegistry.INSTANCE.addMasterSlaveListener("<logical-name>", new MasterSlaveListener() {
             @Override
             public void goMaster() {
@@ -69,6 +70,7 @@ MasterSlaveRegistry.INSTANCE.addMasterSlaveListener("<logical-name>", new Master
                 //stop background processing, custom listeners etc.
             }
         });
+```
 
 ## Remove Listener
 This API effectively stops this instance in participating in the master/slave cluster.
