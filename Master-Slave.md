@@ -45,4 +45,5 @@ The library identifies a component id by reading from the following sources:
 
 
 The Full Instance Id is constructed from the following:
+
 &lt;fully-qualified-domain-name&gt;-&lt;component-id&gt;-&lt;compoennt-version&gt;-&lt;install-directory&gt;
