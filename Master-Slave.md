@@ -46,4 +46,32 @@ The library identifies a component id by reading from the following sources:
 
 The Full Instance Id is constructed from the following:
 
-&lt;fully-qualified-domain-name&gt;-&lt;component-id&gt;-&lt;compoennt-version&gt;-&lt;install-directory&gt;
+&lt;fully-qualified-domain-name&gt;-&lt;component-id&gt;-&lt;component-version&gt;-&lt;install-directory&gt;
+
+
+# API Usage Examples
+
+## Enable Mongo Authentication
+If relevant this call should be first before any other calls to api's in this lib
+``` {.java}
+MongoClient.INSTANCE.enableAuthentication(dbUser, dbPassword);
+```
+
+## Register Listener
+MasterSlaveRegistry.INSTANCE.addMasterSlaveListener("<logical-name>", new MasterSlaveListener() {
+            @Override
+            public void goMaster() {
+                //start background processing, custom listeners etc.
+            }
+
+            @Override
+            public void goSlave() {
+                //stop background processing, custom listeners etc.
+            }
+        });
+
+## Remove Listener
+This API effectively stops this instance in participating in the master/slave cluster.
+``` {.java}
+MasterSlaveRegistry.INSTANCE.removeMasterSlaveListener("<logical-name>");
+```
