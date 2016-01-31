@@ -23,3 +23,8 @@ mongodb.1.port=27017
 mongodb.2.host=mongo-2
 mongodb.2.port=27017
 ```
+
+## Master Slave Configuration
+The library itself only exposes 2 configuration parameters:
+* **mongodb.db.name** - Optional. Set a db name for the master slave cluster. Default is: 'cluster-db'. **Note:** If you change this configuration parameter you must set it to the same value as all other instances of your component.
+* **<logical-name>.masterSlave.leaseTime** - Specify the lease time in seconds. This is the period in which the master-slave lib tries to own the lock implemented in the mongodb. If an instance a master and it fails to update the lease within this lease period another instance will take mastership. 'logical-name' correlates to the name you send to the registry when you register a new listener.
