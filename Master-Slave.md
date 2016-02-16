@@ -12,14 +12,29 @@ The library was written with the following requirements in mind:
 -   **Multi DC support** - The library and solution should support multiple DCs where only one DC is assumed active and all instances in the other DCs will never become masters (until their host DC becomes Active).
 -   **Support Active/Inactive Mode** - The library and solution should support 2 or more clusters where 1 cluster is active and the other is inactive until the second cluster transitions to active state. This use case materializes itself in an upgrade scenario where we have version 1.x running with let's say 3 nodes and one is master. We then install 3 new instances with version 2.x and we don't want any of them to become master until this version is considered to be "active". These 2 clusters are assumed to be in the same DC.
 
-# Api
+# API
 The public API is composed of the following main actors:
-* **MasterSlaveListener**- Applications implement this interface to react on master and slave state changes. It is expected of the application to start background work or application communication listeners (http, tcp etc.) when onMaster is invoked and to do the revers (stop work) when onSlave is invoked.
-* **MasterSlaveRegistry**- Applications add or remove their listeners using the registry singleton. This registry exposes a logical name that enables applications to register multiple unit of master/slave work within the same component. This has both the benefit of having different life-cycles to different units of work as well as enables different units to run in different instances of the component.
-* **MongoClient**- In general you setup the mongo data in configuration (see below), but specifically if hosting application is talking to a secured mongo instance then the application _**must **_call MongoClient.INSTANCE.enableAuthentication _prior _to any other call (MasterSlaveRegistry.INSTANCE.addMasterSlaveListener included).
+
+* **MasterSlaveListener** - Applications implement this interface to react on master and slave state changes. It is expected of the application to start background work or application communication listeners (http, tcp etc.) when onMaster is invoked and to do the revers (stop work) when onSlave is invoked.
+* **MasterSlaveRegistry** - Applications add or remove their listeners using the registry singleton. This registry exposes a logical name that enables applications to register multiple unit of master/slave work within the same component. This has both the benefit of having different life-cycles to different units of work as well as enables different units to run in different instances of the component.
+* **MongoClient** - In general you setup the mongo data in configuration (see below), but specifically if hosting application is talking to a secured mongo instance then the application _**must **_call MongoClient.INSTANCE.enableAuthentication _prior _to any other call (MasterSlaveRegistry.INSTANCE.addMasterSlaveListener included).
 
 # Configuration
-## MongoDB servers configuration
+The library supports out of the box 2 implementation: Mongo and Consul.
+
+By default vonsul is the implementation of choice.
+
+You choose an implementation by specifying the ```masterSlave.impl``` key. Possible values are:
+
+* consul
+* mongo
+* Fully Qualified class name of a class that implements the ```MastershipElector``` interface.
+
+##Consul Configuration
+
+##Mongo DB Configuration
+
+###Servers Configuration
 You specify an array of all the servers:
 ```
 mongodb.1.host=mongo-1
@@ -27,15 +42,20 @@ mongodb.1.port=27017
 mongodb.2.host=mongo-2
 mongodb.2.port=27017
 ```
-
-## Master Slave Configuration
+###DB Name
 The library itself only exposes 2 configuration parameters:
 * **mongodb.db.name** - Optional. Set a db name for the master slave cluster. Default is: 'cluster-db'. 
 
+##General Configuration
+
+###Lease Time
+This parameter basically determins how often does a background thread, unique to the given job, will awake and check for mastership
+
 **Note:** If you change this configuration parameter you must set it to the same value as all other instances of your component.
+
 * **&lt;logical-name&gt;.masterSlave.leaseTime** - Specify the lease time in seconds. This is the period in which the master-slave lib tries to own the lock implemented in the mongodb. If an instance a master and it fails to update the lease within this lease period another instance will take mastership. 'logical-name' correlates to the name you send to the registry when you register a new listener.
 
-## Instance Identification
+### Instance Identification
 The library identifies a component id by reading from the following sources:
 
 '_RPM_SOFTWARE_NAME' Environment Variable
@@ -54,12 +74,6 @@ The Full Instance Id is constructed from the following:
 
 
 # API Usage Examples
-
-## Enable Mongo Authentication
-If relevant this call should be first before any other calls to api's in this lib
-``` {.java}
-MongoClient.INSTANCE.enableAuthentication(dbUser, dbPassword);
-```
 
 ## Register Listener
 ``` {.java}
@@ -80,4 +94,12 @@ MasterSlaveRegistry.INSTANCE.addMasterSlaveListener("<logical-name>", new Master
 This API effectively stops this instance in participating in the master/slave cluster.
 ``` {.java}
 MasterSlaveRegistry.INSTANCE.removeMasterSlaveListener("<logical-name>");
+```
+
+## Enable Mongo Authentication
+Only relevant if 'masterSlave.impl' is set to 'mongo'.
+
+If relevant this call should be first before any other calls to api's in this lib
+``` {.java}
+MongoClient.INSTANCE.enableAuthentication(dbUser, dbPassword);
 ```
