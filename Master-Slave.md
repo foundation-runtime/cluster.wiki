@@ -1,3 +1,22 @@
+Table of Contents
+=================
+
+  * [Intro](#intro)
+  * [API](#api)
+  * [Configuration](#configuration)
+    * [Consul Configuration](#consul-configuration)
+    * [Mongo DB Configuration](#mongo-db-configuration)
+      * [Servers Configuration](#servers-configuration)
+      * [DB Name](#db-name)
+    * [General Configuration](#general-configuration)
+      * [Job Specific Configuration](#job-specific-configuration)
+      * [Instance Identification](#instance-identification)
+  * [API Usage Examples](#api-usage-examples)
+    * [Register Listener](#register-listener)
+    * [Remove Listener](#remove-listener)
+    * [Enable Mongo Authentication](#enable-mongo-authentication)
+
+
 # Intro
 In a cloud environment runtime components are usually expected to be active active and support as many instances as needed.
 However, there are cases where there is a need to support a Master/Slave (A.K.A active/passive) model in which for a known given set of functionalities only one instance should be active.
