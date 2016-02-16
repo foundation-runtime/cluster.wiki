@@ -34,7 +34,19 @@ You choose an implementation by specifying the ```masterSlave.impl``` key. Possi
 
 You should set optional the consul agent host and port:
 
-**consul.hostAndPort** - set the valus as '&lt;host&gt;:&lt;port&gt;'. E.g. consul.hostAndPort=localhost:8500. **Default is localhost:8500**.  
+**consul.hostAndPort** - set the valus as '&lt;host&gt;:&lt;port&gt;'. E.g. consul.hostAndPort=localhost:8500. **Default is localhost:8500**.
+  
+**IMPORTANT NOTE** - when using consul notice that it uses the 'javax.ws.rs:javax.ws.rs-api:2.0.1' maven dependency in provided scope and you must supply a jax-rs implementation if such doesn't already exist in your classpath.
+
+For example you can add the following to meet the requirement:
+
+``` {.xml}
+        <dependency>
+            <groupId>org.jboss.resteasy</groupId>
+            <artifactId>resteasy-client</artifactId>
+            <version>3.0.14.Final</version>            
+        </dependency>
+```
  
  
 ##Mongo DB Configuration
