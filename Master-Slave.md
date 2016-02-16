@@ -17,7 +17,7 @@ The public API is composed of the following main actors:
 
 * **MasterSlaveListener** - Applications implement this interface to react on master and slave state changes. It is expected of the application to start background work or application communication listeners (http, tcp etc.) when onMaster is invoked and to do the revers (stop work) when onSlave is invoked.
 * **MasterSlaveRegistry** - Applications add or remove their listeners using the registry singleton. This registry exposes a logical name that enables applications to register multiple unit of master/slave work within the same component. This has both the benefit of having different life-cycles to different units of work as well as enables different units to run in different instances of the component.
-* **MongoClient** - In general you setup the mongo data in configuration (see below), but specifically if hosting application is talking to a secured mongo instance then the application _**must **_call MongoClient.INSTANCE.enableAuthentication _prior _to any other call (MasterSlaveRegistry.INSTANCE.addMasterSlaveListener included).
+* **MongoClient** - In general you setup the mongo data in configuration (see below), but specifically if hosting application is talking to a secured mongo instance then the application **must** call MongoClient.INSTANCE.enableAuthentication **prior** to any other call (MasterSlaveRegistry.INSTANCE.addMasterSlaveListener included).
 
 # Configuration
 The library supports out of the box 2 implementation: Mongo and Consul.
@@ -32,28 +32,41 @@ You choose an implementation by specifying the ```masterSlave.impl``` key. Possi
 
 ##Consul Configuration
 
+You should set optional the consul agent host and port:
+
+**consul.hostAndPort** - set the valus as '&lt;host&gt;:&lt;port&gt;'. E.g. consul.hostAndPort=localhost:8500. **Default is localhost:8500**.  
+ 
+ 
 ##Mongo DB Configuration
 
 ###Servers Configuration
 You specify an array of all the servers:
+
 ```
 mongodb.1.host=mongo-1
 mongodb.1.port=27017
 mongodb.2.host=mongo-2
 mongodb.2.port=27017
 ```
+
 ###DB Name
 The library itself only exposes 2 configuration parameters:
 * **mongodb.db.name** - Optional. Set a db name for the master slave cluster. Default is: 'cluster-db'. 
 
 ##General Configuration
 
-###Lease Time
-This parameter basically determins how often does a background thread, unique to the given job, will awake and check for mastership
+###Job Specific Configuration
 
-**Note:** If you change this configuration parameter you must set it to the same value as all other instances of your component.
+* **&lt;logical-name&gt;.masterSlave.leaseTime** - This parameter basically determins how often does a background thread, unique to the given job, will awake and check for mastership. Specify the lease time in seconds. This is the period in which the master-slave lib tries to own the lock implemented in the mongodb. If an instance a master and it fails to update the lease within this lease period another instance will take mastership. 'logical-name' correlates to the name you send to the registry when you register a new listener. **Note:** If you change this configuration parameter you must set it to the same value as all other instances of your component.
 
-* **&lt;logical-name&gt;.masterSlave.leaseTime** - Specify the lease time in seconds. This is the period in which the master-slave lib tries to own the lock implemented in the mongodb. If an instance a master and it fails to update the lease within this lease period another instance will take mastership. 'logical-name' correlates to the name you send to the registry when you register a new listener.
+
+* **&lt;logical-name&gt;.masterSlave.mastership.multiplicity** - an enumeration that can contain either 'multi' or 'single'. **Default is set to 'single'**. Multi means you can have multiple masters and not only one.  
+
+
+* **&lt;logical-name&gt;.masterSlave.mastership.singleAcrossMDC** - when set to true it means your master is not datacenter aware and any running node can be master on any datacenter. **Deafault is 'false'**. 
+
+
+* **&lt;logical-name&gt;.masterSlave.mastership.singleAcrossVersion** -  - when set to true it means your master is not version aware and any running node can be master regardless of its version. **Deafault is 'false'**.
 
 ### Instance Identification
 The library identifies a component id by reading from the following sources:
