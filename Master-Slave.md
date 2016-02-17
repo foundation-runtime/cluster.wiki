@@ -94,10 +94,13 @@ The library itself only exposes 2 configuration parameters:
 * **&lt;logical-name&gt;.masterSlave.mastership.multiplicity** - an enumeration that can contain either 'multi' or 'single'. **Default is set to 'single'**. Multi means you can have multiple masters and not only one.  
 
 
-* **&lt;logical-name&gt;.masterSlave.mastership.singleAcrossMDC** - when set to true it means your master is not datacenter aware and any running node can be master on any datacenter. **Deafault is 'false'**. 
+* **&lt;logical-name&gt;.masterSlave.mastership.singleAcrossMDC** - when set to false it means your master is not data-center aware and any running node can be master on any data-center. When set to true, the "am i in the active DC" logic is running and a master can be elected only within the "active data-center".
+**default: true**. 
 
 
-* **&lt;logical-name&gt;.masterSlave.mastership.singleAcrossVersion** -  - when set to true it means your master is not version aware and any running node can be master regardless of its version. **Deafault is 'false'**.
+* **&lt;logical-name&gt;.masterSlave.mastership.singleAcrossVersion** - when set to false it means your master is not version aware and any running node can be master regardless of its version. When set to true, the "am I the active version" logic is running and a master can only be elected if its current version is the active one. If there's no "active-version" info enabled then the mastership ignores versions.
+
+**default: true**.
 
 ### Instance Identification
 The library identifies a component id by reading from the following sources:
