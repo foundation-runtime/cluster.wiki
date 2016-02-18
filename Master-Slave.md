@@ -67,6 +67,12 @@ For example you can add the following to meet the requirement:
         </dependency>
 ```
  
+###Setting Active Version
+When the below mentioned singleAcrossVersion flag is set to true, the way to identify if you're the active version of not is dependent on 2 parameters.
+* The internal _ARTIFACT_VERSION environment variable (which is assumed any component already has)
+* A consul Key named '<COMPONENT-NAME>-version'.
+
+If one of the above is missing - we assume we're active. If they both exist and singleAcrossVersion = true, we are active only if both values of the above keys are equal.
  
 ##Mongo DB Configuration
 
