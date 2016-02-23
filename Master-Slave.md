@@ -99,6 +99,7 @@ mongodb.2.port=27017
 ###Job Specific Configuration
 
 * **&lt;logical-name&gt;.masterSlave.leaseTime** - This parameter basically determins how often does a background thread, unique to the given job, will awake and check for mastership. Specify the lease time in seconds. This is the period in which the master-slave lib tries to own the lock implemented in the mongodb. If an instance a master and it fails to update the lease within this lease period another instance will take mastership. 'logical-name' correlates to the name you send to the registry when you register a new listener. **Note:** If you change this configuration parameter you must set it to the same value as all other instances of your component.
+**default: 30 seconds**
 
 
 * **&lt;logical-name&gt;.masterSlave.mastership.multiplicity** - an enumeration that can contain either 'multi' or 'single'. Multi means you can have multiple masters and not only one.
