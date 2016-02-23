@@ -43,7 +43,7 @@ The public API is composed of the following main actors:
 # Configuration
 The library supports out of the box 2 implementation: Mongo and Consul.
 
-By default vonsul is the implementation of choice.
+By default consul is the implementation of choice.
 
 You choose an implementation by specifying the ```masterSlave.impl``` key. Possible values are:
 
