@@ -91,7 +91,7 @@ mongodb.2.port=27017
 ```
 
 ###DB Name
-The library itself only exposes 2 configuration parameters:
+
 * **mongodb.db.name** - Optional. Set a db name for the master slave cluster. Default is: 'cluster-db'. 
 
 ##General Configuration
