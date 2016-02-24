@@ -81,6 +81,10 @@ If they both exist and singleAcrossVersion = true, we are active only if both va
 ##Mongo DB Configuration
 
 ###Servers Configuration
+
+The mongo server can be defined by 3 ways
+
+####Library Configuration
 You specify an array of all the servers:
 
 ```
@@ -89,6 +93,37 @@ mongodb.1.port=27017
 mongodb.2.host=mongo-2
 mongodb.2.port=27017
 ```
+
+####Host Application Configuration
+Assuming your host application already has its own mongo configuration, they want to reuse its own configuration and not ontroduce another set of mongo server config as above.
+
+For this you can call this API before you register your listener:
+
+``` {.java}
+MasterSlaveConfigurationUtil.setMongodbServerConfigPrefix("my-server-prefix");
+```
+
+It is assumed that the above prefix support the same notion as the library config which is:
+
+```
+<custom-prefix>.1.host=mongo-1
+<custom-prefix>.1.port=27017
+<custom-prefix>.2.host=mongo-2
+<custom-prefix>.2.port=27017
+```
+
+####Set Mongo servers by code
+The last option is to set the server diretly in code:
+
+``` {.java}
+List<Pair<String,Integer>> servers = new ArrayList<>();
+servers.add(Pair.of("localhost",27017));
+MasterSlaveConfigurationUtil.setMongodbServers("my-server-prefix");
+```
+
+In this approach the library will not look for the server in configuration at all anf use those supplied by code regardless of thier oprigin.
+
+
 
 ###DB Name
 
