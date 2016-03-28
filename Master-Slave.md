@@ -56,20 +56,11 @@ You choose an implementation by specifying the ```masterSlave.impl``` key. Possi
 
 ##Consul Configuration
 
-You should set optional the consul agent host and port:
+The library uses the [OSS Http Client library](https://github.com/foundation-runtime/communication/wiki/HTTP%20Client). As such it uses a client with the api-name: "consulClient". So, any http client configuration is visible in the log file. Specifically, you change the host and port by adding/changing this in config.properties file:
 
-**consul.hostAndPort** - set the valus as '&lt;host&gt;:&lt;port&gt;'. E.g. consul.hostAndPort=localhost:8500. **Default is localhost:8500**.
-  
-**IMPORTANT NOTE** - when using consul notice that it uses the 'javax.ws.rs:javax.ws.rs-api:2.0.1' maven dependency in provided scope and you must supply a jax-rs implementation if such doesn't already exist in your classpath.
-
-For example you can add the following to meet the requirement:
-
-``` {.xml}
-        <dependency>
-            <groupId>org.jboss.resteasy</groupId>
-            <artifactId>resteasy-client</artifactId>
-            <version>3.0.14.Final</version>            
-        </dependency>
+```
+consulClient.1.host=127.0.0.1
+consulClient.1.port=8500
 ```
  
 ###Setting Active Version
