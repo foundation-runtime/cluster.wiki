@@ -51,6 +51,7 @@ By default consul is the implementation of choice.
 You choose an implementation by specifying the ```masterSlave.impl``` key. Possible values are:
 
 * consul
+* consul-openstack (differs in active key and active DC keys only)
 * mongo
 * Fully Qualified class name of a class that implements the ```MastershipElector``` interface.
 
@@ -71,6 +72,24 @@ When the below mentioned singleAcrossVersion flag is set to true, the way to ide
 If one of the above is missing - we assume we're active.
 
 If they both exist and singleAcrossVersion = true, we are active only if both values of the above keys are equal.
+
+##Console (Openstack) Configuration
+A preregister for each instance is to have the following ENV variables:
+* STACK_NAME
+* STACK_VERSION
+* DATA_CENTER
+
+The above are compared with the following consul KV to determine whether I am in a current version and current DC:
+* activated/{STACK_NAME} = {STACK_VERSION}
+* primaryDatacenter
+
+If the instance identifies it is "in the game" - i.e. is in the right SC and has the right version it then attempts to acquire a lock using mongo Session API.
+Consul verifies only one instance can acquire a look (which makes it a master) and as long as the lock is not released all other instances will be slaves.
+
+A release is in the following cases:
+* An instance fails
+* An instance is stuck and can't renew the session (in which case if it gets back on track it will see it doesn't have the lock and will become master)
+ 
  
 ##Mongo DB Configuration
 
@@ -115,7 +134,7 @@ servers.add(Pair.of("localhost",27017));
 MasterSlaveConfigurationUtil.setMongodbServers("my-server-prefix");
 ```
 
-In this approach the library will not look for the server in configuration at all anf use those supplied by code regardless of thier oprigin.
+In this approach the library will not look for the server in configuration at all and use those supplied by code regardless of their origin.
 
 
 
