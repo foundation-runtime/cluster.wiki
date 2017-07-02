@@ -55,7 +55,7 @@ You choose an implementation by specifying the ```masterSlave.impl``` key. Possi
 * mongo
 * Fully Qualified class name of a class that implements the ```MastershipElector``` interface.
 
-##Consul Configuration
+## Consul Configuration
 
 The library uses the [OSS Http Client library](https://github.com/foundation-runtime/communication/wiki/HTTP%20Client). As such it uses a client with the api-name: "consulClient". So, any http client configuration is visible in the log file. Specifically, you change the host and port by adding/changing this in config.properties file:
 
@@ -64,7 +64,7 @@ consulClient.1.host=127.0.0.1
 consulClient.1.port=8500
 ```
  
-###Setting Active Version
+### Setting Active Version
 When the below mentioned singleAcrossVersion flag is set to true, the way to identify if you're the active version of not is dependent on 2 parameters.
 * The internal _ARTIFACT_VERSION environment variable (which is assumed any component already has).
 * A consul Key named '<COMPONENT-NAME>-version'.
@@ -73,7 +73,7 @@ If one of the above is missing - we assume we're active.
 
 If they both exist and singleAcrossVersion = true, we are active only if both values of the above keys are equal.
 
-##Console (Openstack) Configuration
+### Console (Openstack) Configuration
 A preregister for each instance is to have the following ENV variables:
 * STACK_NAME
 * STACK_VERSION
@@ -91,13 +91,13 @@ A release is in the following cases:
 * An instance is stuck and can't renew the session (in which case if it gets back on track it will see it doesn't have the lock and will become master)
  
  
-##Mongo DB Configuration
+## Mongo DB Configuration
 
-###Servers Configuration
+### Servers Configuration
 
 The mongo server can be defined by 3 ways
 
-####Library Configuration
+#### Library Configuration
 You specify an array of all the servers:
 
 ```
@@ -125,7 +125,7 @@ It is assumed that the above prefix support the same notion as the library confi
 <custom-prefix>.2.port=27017
 ```
 
-####Set Mongo servers by code
+#### Set Mongo servers by code
 The last option is to set the server diretly in code:
 
 ``` {.java}
@@ -138,13 +138,13 @@ In this approach the library will not look for the server in configuration at al
 
 
 
-###DB Name
+### DB Name
 
 * **mongodb.db.name** - Optional. Set a db name for the master slave cluster. Default is: 'cluster-db'. 
 
-##General Configuration
+## General Configuration
 
-###Job Specific Configuration
+### Job Specific Configuration
 
 * **&lt;logical-name&gt;.masterSlave.leaseTime** - This parameter basically determins how often does a background thread, unique to the given job, will awake and check for mastership. Specify the lease time in seconds. This is the period in which the master-slave lib tries to own the lock implemented in the mongodb. If an instance a master and it fails to update the lease within this lease period another instance will take mastership. 'logical-name' correlates to the name you send to the registry when you register a new listener. **Note:** If you change this configuration parameter you must set it to the same value as all other instances of your component.
 **default: 30 seconds**
